@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac apps</title>
+<meta name="description" content="Eight small, good-looking, open-source Mac apps: a browser, a code editor, a Git client, a database client, an API client, an Azure explorer, notes and an Android emulator.">
+<meta property="og:title" content="Mac apps">
+<meta property="og:description" content="Eight small, good-looking, open-source Mac apps: a browser, a code editor, a Git client, a database client, an API client, an Azure explorer, notes and an Android emulator.">
+<meta property="og:image" content="https://pucksaeroi-beep.github.io/img/og.jpg">
+<link rel="icon" href="img/tern-icon.png">
+<link rel="alternate" hreflang="en" href="https://pucksaeroi-beep.github.io/">
+<link rel="alternate" hreflang="th" href="https://pucksaeroi-beep.github.io/th/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="brand-dots"><i></i><i></i><i></i></span>pucksaeroi-beep</a>
+    <nav>
+      <a href="https://github.com/pucksaeroi-beep">GitHub</a>
+      <a class="lang" href="th/">ไทย</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Free · Open source · Apple Silicon</p>
+      <h1>Light, good-looking<br>apps for the Mac.</h1>
+      <p class="lead">Each one takes a tool people already use, keeps the parts that matter, and makes it faster and nicer to look at. Everything stays on your Mac, and most of them let AI help through MCP.</p>
+      <div class="dock" aria-label="8 apps">
+        <a class="dock-item" href="#tern" title="Tern"><img src="img/tern-icon.png" alt="Tern" width="64" height="64"></a>
+        <a class="dock-item" href="#kestrel" title="Kestrel"><img src="img/kestrel-icon.png" alt="Kestrel" width="64" height="64"></a>
+        <a class="dock-item" href="#branchlight" title="Branchlight"><img src="img/branchlight-icon.png" alt="Branchlight" width="64" height="64"></a>
+        <a class="dock-item" href="#pelican" title="Pelican"><img src="img/pelican-icon.png" alt="Pelican" width="64" height="64"></a>
+        <a class="dock-item" href="#mynah" title="Mynah"><img src="img/mynah-icon.png" alt="Mynah" width="64" height="64"></a>
+        <a class="dock-item" href="#halcyon" title="Halcyon"><img src="img/halcyon-icon.png" alt="Halcyon" width="64" height="64"></a>
+        <a class="dock-item" href="#magpie" title="Magpie"><img src="img/magpie-icon.png" alt="Magpie" width="64" height="64"></a>
+        <a class="dock-item" href="#lyrebird" title="Lyrebird"><img src="img/lyrebird-icon.png" alt="Lyrebird" width="64" height="64"></a>
+      </div>
+      <p class="count">8 apps</p>
+    </section>
+
+    <section class="app" id="tern">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/tern-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Tern</h2>
+            <p class="kind">Web browser <span class="like">· Like Edge, lighter</span></p>
+          </div>
+        </div>
+        <p class="tagline">A light native browser with vertical tabs, recording, passwords + 2FA, and Claude built in.</p>
+        <ul class="points"><li>Edge-style vertical tabs and favorites</li><li>Screenshots and screen recording built in</li><li>Password vault with authenticator codes</li><li>Claude agent + MCP server to drive the browser</li></ul>
+        <div class="chips"><span class="chip">Swift · WebKit</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/tern/releases/latest/download/Tern-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/tern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/tern-dark.jpg"><img src="img/tern.jpg" alt="Tern screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app flip" id="kestrel">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/kestrel-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Kestrel</h2>
+            <p class="kind">Code editor <span class="like">· Like Cursor / VS Code</span></p>
+          </div>
+        </div>
+        <p class="tagline">A fast AI code editor. Bring your own keys for any model, with Claude Code built in.</p>
+        <ul class="points"><li>Chat with Apply-to-diff, and ⌘K inline edits</li><li>Claude Code panel and terminal, same as the VS Code extension</li><li>API keys for 10 providers, kept in the Keychain</li><li>Works with a Claude Pro/Max login, no API key needed</li></ul>
+        <div class="chips"><span class="chip">Electron · Monaco</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/kestrel/releases/latest/download/Kestrel-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/kestrel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/kestrel-dark.jpg"><img src="img/kestrel.jpg" alt="Kestrel screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app" id="branchlight">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/branchlight-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Branchlight</h2>
+            <p class="kind">Git client <span class="like">· Like Fork + GitKraken</span></p>
+          </div>
+        </div>
+        <p class="tagline">As light as Fork, as pretty as GitKraken.</p>
+        <ul class="points"><li>Colourful commit graph with branch and tag labels</li><li>Stage line by line, unified and split diffs</li><li>Conflict helper with Ours / Theirs</li><li>⌘K to switch branch or run any command</li></ul>
+        <div class="chips"><span class="chip">Electron · git</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/branchlight/releases/latest/download/Branchlight-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/branchlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/branchlight-dark.jpg"><img src="img/branchlight.jpg" alt="Branchlight screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app flip" id="pelican">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/pelican-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Pelican</h2>
+            <p class="kind">Database client <span class="like">· Like DBeaver, lighter</span></p>
+          </div>
+        </div>
+        <p class="tagline">A modern database client for PostgreSQL, MySQL, SQLite, MongoDB and Db2.</p>
+        <ul class="points"><li>Edit rows in place, filter, and see query plans</li><li>Dump a whole database, a schema or single tables</li><li>Copy data between databases</li><li>MCP server for AI, with per-table permissions</li></ul>
+        <div class="chips"><span class="chip">Electron</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/pelican/releases/latest/download/Pelican-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/pelican"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/pelican-dark.jpg"><img src="img/pelican.jpg" alt="Pelican screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app" id="mynah">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/mynah-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Mynah</h2>
+            <p class="kind">API client <span class="like">· Like Postman / Bruno</span></p>
+          </div>
+        </div>
+        <p class="tagline">A local API client with an MCP server, so your AI can build collections, tests and environments.</p>
+        <ul class="points"><li>26 MCP tools: AI builds, runs and fixes your collections</li><li>No-code asserts or Postman-style pm.test() scripts</li><li>Collection runner with chained variables</li><li>Import curl, Postman and OpenAPI</li></ul>
+        <div class="chips"><span class="chip">Electron</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/mynah/releases/latest/download/Mynah-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/mynah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/mynah-dark.jpg"><img src="img/mynah.jpg" alt="Mynah screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app flip" id="halcyon">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/halcyon-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Halcyon</h2>
+            <p class="kind">Azure explorer <span class="like">· Like Azure Portal, calmer</span></p>
+          </div>
+        </div>
+        <p class="tagline">A calm, fast Azure explorer: Blob Storage, Key Vault, AI Foundry, PostgreSQL, Redis, KQL and costs.</p>
+        <ul class="points"><li>Blob Storage that works like Finder</li><li>Key Vault secrets fetched only when you ask</li><li>Daily costs by service against your budget</li><li>⌘K to jump to any resource, plus MCP for AI</li></ul>
+        <div class="chips"><span class="chip">Electron · Azure CLI</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/halcyon/releases/latest/download/Halcyon-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/halcyon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/halcyon-dark.jpg"><img src="img/halcyon.jpg" alt="Halcyon screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app" id="magpie">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/magpie-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Magpie</h2>
+            <p class="kind">Notes + vault <span class="like">· Like Apple Notes + 1Password</span></p>
+          </div>
+        </div>
+        <p class="tagline">Rich notes and an encrypted password vault. Local-first and offline.</p>
+        <ul class="points"><li>Rich text, tables, images and Markdown</li><li>Slash commands for quick blocks</li><li>Encrypted vault with your own item types</li><li>Password generator</li></ul>
+        <div class="chips"><span class="chip">Electron · TipTap</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/magpie/releases/latest/download/Magpie-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/magpie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/magpie-dark.jpg"><img src="img/magpie.jpg" alt="Magpie screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="app flip" id="lyrebird">
+      <div class="app-text">
+        <div class="app-head">
+          <img class="app-icon" src="img/lyrebird-icon.png" alt="" width="72" height="72">
+          <div>
+            <h2>Lyrebird</h2>
+            <p class="kind">Android emulator <span class="like">· Like Genymotion, lighter</span></p>
+          </div>
+        </div>
+        <p class="tagline">A light Android emulator shaped like an iPhone 13 Pro, with an MCP server for AI.</p>
+        <ul class="points"><li>12 MB app, about 120 MB of RAM</li><li>60+ fps screen, Quick Boot in about 15 s</li><li>Drop an .apk to install, type in Thai</li><li>MCP lets Claude tap, type and read the screen</li></ul>
+        <div class="chips"><span class="chip">Rust · Tauri</span><span class="chip chip-ai">MCP for AI</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pucksaeroi-beep/lyrebird/releases/latest/download/Lyrebird-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>Download</a>
+          <a class="btn" href="https://github.com/pucksaeroi-beep/lyrebird"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4" /></svg>Source</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="img/lyrebird-dark.jpg"><img src="img/lyrebird.jpg" alt="Lyrebird screenshot" loading="lazy" width="1440" height="900"></picture>
+      </figure>
+    </section>
+
+    <section class="install">
+      <h2>Opening an app the first time</h2>
+      <ol><li>Download the <b>.dmg</b>, open it and drag the app into <b>Applications</b>.</li><li>The apps are not notarized by Apple, so macOS blocks the first launch. Open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. You do this once per app.</li><li>Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/&lt;App&gt;.app</code></li></ol>
+      <p class="req">Needs a Mac with Apple Silicon (M1 or newer).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>All apps are MIT licensed. Screenshots use demo data.</p>
+    <p><a href="https://github.com/pucksaeroi-beep">github.com/pucksaeroi-beep</a></p>
+  </footer>
+</body>
+</html>
