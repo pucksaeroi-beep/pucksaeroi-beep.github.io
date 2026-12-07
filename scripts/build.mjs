@@ -8,6 +8,8 @@ import { apps } from './apps.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = 'pucksaeroi-beep';
 const SITE = `https://${OWNER}.github.io/`;
+const COFFEE = 'https://buymeacoffee.com/toeimeena';
+const CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Zm11 1h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1 1 2M11 3.5c0 1 1 1 1 2" /></svg>';
 
 const text = {
   en: {
@@ -23,6 +25,7 @@ const text = {
       'Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/&lt;App&gt;.app</code>'],
     req: 'Needs a Mac with Apple Silicon (M1 or newer).',
     foot: 'All apps are MIT licensed. Screenshots use demo data.',
+    coffee: 'Buy me a coffee', supportTitle: 'Like these apps?', support: 'They are free and always will be. If one of them saves you time, a coffee helps me keep building and fixing them.',
     other: { href: 'th/', label: 'ไทย' }, prefix: '',
   },
   th: {
@@ -38,6 +41,7 @@ const text = {
       'หรือใช้คำสั่งใน Terminal: <code>xattr -dr com.apple.quarantine /Applications/&lt;App&gt;.app</code>'],
     req: 'ใช้กับ Mac ชิป Apple Silicon (M1 ขึ้นไป)',
     foot: 'ทุกแอพใช้สัญญาอนุญาต MIT ภาพหน้าจอใช้ข้อมูลตัวอย่าง',
+    coffee: 'เลี้ยงกาแฟสักแก้ว', supportTitle: 'ชอบแอพพวกนี้ไหม?', support: 'ทุกแอพใช้ฟรีและจะฟรีตลอดไป ถ้าตัวไหนช่วยประหยัดเวลาให้คุณได้ เลี้ยงกาแฟสักแก้วเป็นกำลังใจให้ทำและแก้ต่อไปได้ครับ',
     other: { href: '../', label: 'English' }, prefix: '../',
   },
 };
@@ -102,6 +106,7 @@ function page(t) {
     <nav>
       <a href="https://github.com/${OWNER}">GitHub</a>
       <a class="lang" href="${t.other.href}">${t.other.label}</a>
+      <a class="coffee-mini" href="${COFFEE}" title="${t.coffee}">${CUP}<span>${t.coffee}</span></a>
     </nav>
   </header>
 
@@ -121,6 +126,14 @@ ${sections}
       <h2>${t.installTitle}</h2>
       <ol>${t.install.map(s => `<li>${s}</li>`).join('')}</ol>
       <p class="req">${t.req}</p>
+    </section>
+
+    <section class="support">
+      <div>
+        <h2>${t.supportTitle}</h2>
+        <p>${t.support}</p>
+      </div>
+      <a class="btn btn-coffee" href="${COFFEE}">${CUP}${t.coffee}</a>
     </section>
   </main>
 
