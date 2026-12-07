@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; }
+  body {
+    font-family: Inter, "IBM Plex Sans Thai", sans-serif; color: #f4f3ff;
+    background:
+      radial-gradient(60% 50% at 85% 10%, rgba(125, 112, 255, .55), transparent 70%),
+      radial-gradient(50% 45% at 5% 100%, rgba(255, 95, 140, .35), transparent 70%),
+      radial-gradient(40% 40% at 60% 110%, rgba(40, 200, 160, .25), transparent 70%),
+      #0e0d16;
+    -webkit-font-smoothing: antialiased; position: relative;
+  }
+  body::before { /* faint grid */
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: linear-gradient(#000, transparent 85%);
+  }
+  .wrap { position: absolute; inset: 0; }
+  .eyebrow { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #c9c2ff; }
+  .eyebrow .dots { display: flex; gap: 6px; }
+  .eyebrow .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .eyebrow .dots i:nth-child(2) { background: #febc2e; }
+  .eyebrow .dots i:nth-child(3) { background: #28c840; }
+  h1 { font-weight: 900; letter-spacing: -.035em; line-height: 1.02; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #a99cff, #ff8fb1 60%, #ffd36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .th h1 { letter-spacing: -.01em; line-height: 1.22; font-weight: 700; }
+  .sub { color: #c4c2d6; line-height: 1.5; }
+  .th .sub { line-height: 1.65; }
+  .dock { display: inline-flex; gap: 14px; padding: 14px 16px; border-radius: 28px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 60px -20px rgba(0,0,0,.7); backdrop-filter: blur(10px); }
+  .dock img { display: block; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { padding: 7px 14px; border-radius: 999px; font-weight: 600; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #e6e3ff; }
+  .pill.ai { background: rgba(181,140,255,.18); border-color: rgba(181,140,255,.4); color: #d9c6ff; }
+  .url { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #f4f3ff; color: #17162a; font-weight: 700; }
+  .url svg { width: 22px; height: 22px; }
+  .shots { position: absolute; }
+  .shot { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.12); }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') || 'en', fmt = q.get('fmt') || 'wide';
+const sizes = { wide: [1200, 630], square: [1080, 1080], story: [1080, 1920] };
+const [W, H] = sizes[fmt];
+document.documentElement.style.setProperty('--w', W + 'px');
+document.documentElement.style.setProperty('--h', H + 'px');
+document.body.classList.add(lang);
+const apps = ['tern', 'kestrel', 'branchlight', 'pelican', 'mynah', 'halcyon', 'magpie', 'lyrebird'];
+const T = {
+  en: {
+    eyebrow: 'Free · Open source · Apple Silicon',
+    h1: '8 Mac apps.<br><em>Light, fast,</em><br><em>good-looking.</em>',
+    h1one: '8 Mac apps.<br><em>Light, fast, good&#8209;looking.</em>',
+    sub: 'A browser, code editor, Git client, database client, API client, Azure explorer, notes and an Android emulator. Your data stays on your Mac.',
+    pills: ['Free forever', 'MIT licensed', 'MCP for AI'],
+    url: 'pucksaeroi-beep.github.io',
+  },
+  th: {
+    eyebrow: 'ฟรี · โอเพนซอร์ส · Apple Silicon',
+    h1: 'แอพ Mac 8 ตัว<br><em>เบา เร็ว</em><br><em>หน้าตาดี</em>',
+    h1one: 'แอพ Mac 8 ตัว<br><em>เบา เร็ว หน้าตาดี</em>',
+    sub: 'เบราว์เซอร์ โปรแกรมเขียนโค้ด Git ฐานข้อมูล API client Azure โน้ต และ Android emulator ข้อมูลอยู่ในเครื่องคุณทั้งหมด',
+    pills: ['ใช้ฟรีตลอด', 'โอเพนซอร์ส MIT', 'มี MCP ให้ AI'],
+    url: 'pucksaeroi-beep.github.io/th',
+  },
+}[lang];
+const LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const dock = (s) => `<div class="dock" style="gap:${s * .2}px;padding:${s * .2}px ${s * .24}px;border-radius:${s * .42}px">${apps.map(a => `<img src="../img/${a}-icon.png" width="${s}" height="${s}">`).join('')}</div>`;
+const pills = (fs) => `<div class="pills">${T.pills.map((p, i) => `<span class="pill${i === 2 ? ' ai' : ''}" style="font-size:${fs}px">${p}</span>`).join('')}</div>`;
+const shot = (a, x, y, w, rot = 0, z = 1) => `<div class="shot" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);z-index:${z}"><img src="../img/${a}-dark.jpg"></div>`;
+const url = (fs) => `<span class="url" style="font-size:${fs}px">${LINK}${T.url}</span>`;
+const eb = (fs) => `<p class="eyebrow" style="font-size:${fs}px"><span class="dots"><i></i><i></i><i></i></span>${T.eyebrow}</p>`;
+
+let html = '';
+if (fmt === 'wide') {
+  html = `
+  <div class="shots" style="left:0;top:0">
+    ${shot('kestrel', 760, 40, 560, -4, 1)}
+    ${shot('tern', 640, 230, 620, 3, 2)}
+  </div>
+  <div style="position:absolute;left:60px;top:54px;width:600px;z-index:5">
+    ${eb(15)}
+    <h1 style="font-size:${lang === 'th' ? 60 : 64}px;margin-top:22px">${T.h1}</h1>
+    <p class="sub" style="font-size:18px;margin-top:20px;width:520px">${T.sub}</p>
+  </div>
+  <div style="position:absolute;left:60px;bottom:44px;z-index:5;display:flex;gap:18px;align-items:center">${url(18)}</div>
+  <div style="position:absolute;right:40px;bottom:36px;z-index:6">${dock(44)}</div>`;
+} else if (fmt === 'square') {
+  html = `
+  <div style="position:absolute;left:72px;top:72px;right:72px;z-index:5">
+    ${eb(18)}
+    <h1 style="font-size:${lang === 'th' ? 76 : 70}px;margin-top:26px">${T.h1one}</h1>
+    <p class="sub" style="font-size:24px;margin-top:22px">${T.sub}</p>
+  </div>
+  <div class="shots">
+    ${shot('pelican', 40, 540, 560, -5, 1)}
+    ${shot('tern', 300, 500, 740, 2, 2)}
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:56px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:22px">
+    ${dock(72)}
+    ${url(24)}
+  </div>`;
+} else {
+  html = `
+  <div style="position:absolute;left:80px;top:150px;right:80px;z-index:5">
+    ${eb(22)}
+    <h1 style="font-size:${lang === 'th' ? 112 : 124}px;margin-top:34px">${T.h1}</h1>
+    <p class="sub" style="font-size:32px;margin-top:30px">${T.sub}</p>
+    <div style="margin-top:34px">${pills(24)}</div>
+  </div>
+  <div class="shots">
+    ${shot('branchlight', -60, 900, 760, -6, 1)}
+    ${shot('mynah', 400, 950, 760, 5, 2)}
+    ${shot('tern', 130, 1120, 820, -1, 3)}
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:210px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:30px">
+    ${dock(90)}
+    ${url(30)}
+  </div>`;
+}
+document.getElementById('root').innerHTML = html;
+</script>
+</body>
+</html>
