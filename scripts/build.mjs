@@ -42,7 +42,7 @@ const text = {
     req: 'ใช้กับ Mac ชิป Apple Silicon (M1 ขึ้นไป)',
     foot: 'ทุกแอพใช้สัญญาอนุญาต MIT ภาพหน้าจอใช้ข้อมูลตัวอย่าง',
     coffee: 'เลี้ยงกาแฟสักแก้ว', supportTitle: 'ชอบแอพพวกนี้ไหม?', support: 'ทุกแอพใช้ฟรีและจะฟรีตลอดไป ถ้าตัวไหนช่วยประหยัดเวลาให้คุณได้ เลี้ยงกาแฟสักแก้วเป็นกำลังใจให้ทำและแก้ต่อไปได้ครับ',
-    other: { href: '../', label: 'English' }, prefix: '../',
+    other: { href: '../', label: 'English' }, prefix: '../', og: 'promo/promo-wide-th.jpg',
   },
 };
 
@@ -91,7 +91,7 @@ function page(t) {
 <meta name="description" content="${t.desc}">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.desc}">
-<meta property="og:image" content="${SITE}img/og.jpg">
+<meta property="og:image" content="${SITE}${t.og || 'img/og.jpg'}">
 <link rel="icon" href="${img('tern-icon.png')}">
 <link rel="alternate" hreflang="en" href="${SITE}">
 <link rel="alternate" hreflang="th" href="${SITE}th/">
