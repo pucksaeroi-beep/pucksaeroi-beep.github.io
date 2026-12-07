@@ -25,7 +25,7 @@ const text = {
       'Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/&lt;App&gt;.app</code>'],
     req: 'Needs a Mac with Apple Silicon (M1 or newer).',
     foot: 'All apps are MIT licensed. Screenshots use demo data.',
-    coffee: 'Buy me a coffee', supportTitle: 'Like these apps?', support: 'They are free and always will be. If one of them saves you time, a coffee helps me keep building and fixing them.',
+    coffee: 'Buy me a coffee', theme: 'Light / dark', supportTitle: 'Like these apps?', support: 'They are free and always will be. If one of them saves you time, a coffee helps me keep building and fixing them.',
     other: { href: 'th/', label: 'ไทย' }, prefix: '',
   },
   th: {
@@ -41,7 +41,7 @@ const text = {
       'หรือใช้คำสั่งใน Terminal: <code>xattr -dr com.apple.quarantine /Applications/&lt;App&gt;.app</code>'],
     req: 'ใช้กับ Mac ชิป Apple Silicon (M1 ขึ้นไป)',
     foot: 'ทุกแอพใช้สัญญาอนุญาต MIT ภาพหน้าจอใช้ข้อมูลตัวอย่าง',
-    coffee: 'เลี้ยงกาแฟสักแก้ว', supportTitle: 'ชอบแอพพวกนี้ไหม?', support: 'ทุกแอพใช้ฟรีและจะฟรีตลอดไป ถ้าตัวไหนช่วยประหยัดเวลาให้คุณได้ เลี้ยงกาแฟสักแก้วเป็นกำลังใจให้ทำและแก้ต่อไปได้ครับ',
+    coffee: 'เลี้ยงกาแฟสักแก้ว', theme: 'สว่าง / มืด', supportTitle: 'ชอบแอพพวกนี้ไหม?', support: 'ทุกแอพใช้ฟรีและจะฟรีตลอดไป ถ้าตัวไหนช่วยประหยัดเวลาให้คุณได้ เลี้ยงกาแฟสักแก้วเป็นกำลังใจให้ทำและแก้ต่อไปได้ครับ',
     other: { href: '../', label: 'English' }, prefix: '../', og: 'promo/promo-wide-th.jpg',
   },
 };
@@ -77,16 +77,17 @@ function page(t) {
         </div>
       </div>
       <figure class="shot">
-        <picture>${dark ? `<source media="(prefers-color-scheme: dark)" srcset="${img(a.id + '-dark.jpg')}">` : ''}<img src="${img(a.id + '.jpg')}" alt="${a.name} screenshot" loading="lazy" width="1440" height="900"></picture>
+        <img class="${dark ? 'only-light' : ''}" src="${img(a.id + '.jpg')}" alt="${a.name} screenshot" loading="lazy" width="1440" height="900">${dark ? `<img class="only-dark" src="${img(a.id + '-dark.jpg')}" alt="${a.name} screenshot" loading="lazy" width="1440" height="900">` : ''}
       </figure>
     </section>`;
   }).join('\n');
 
   return `<!doctype html>
-<html lang="${t.lang}">
+<html lang="${t.lang}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 <title>${t.title}</title>
 <meta name="description" content="${t.desc}">
 <meta property="og:title" content="${t.title}">
@@ -105,6 +106,7 @@ function page(t) {
     <a class="brand" href="${p || './'}"><span class="brand-dots"><i></i><i></i><i></i></span>${OWNER}</a>
     <nav>
       <a href="https://github.com/${OWNER}">GitHub</a>
+      <button class="theme" type="button" aria-label="${t.theme}" title="${t.theme}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
       <a class="lang" href="${t.other.href}">${t.other.label}</a>
       <a class="coffee-mini" href="${COFFEE}" title="${t.coffee}">${CUP}<span>${t.coffee}</span></a>
     </nav>
@@ -141,6 +143,13 @@ ${sections}
     <p>${t.foot}</p>
     <p><a href="https://github.com/${OWNER}">github.com/${OWNER}</a></p>
   </footer>
+  <script>
+    document.querySelector('.theme').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
 `;
